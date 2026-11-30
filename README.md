@@ -108,11 +108,14 @@ src/
 
 A `main` ágra kerülő változások után a `.github/workflows/pages.yml` lefuttatja a teszteket,
 statikus exportot készít, és közzéteszi GitHub Pagesen. A build ilyenkor a `PAGES_BASE_PATH`
-környezeti változóból kapja az alútvonalat (a repó nevét); helyben ez nincs beállítva, így a
-fejlesztés változatlan. Helyi kipróbálás:
+környezeti változóból kapja az alútvonalat; helyben ez nincs beállítva, így a fejlesztés
+változatlan. Az értéket a workflow a repó Pages-beállításából olvassa ki: a github.io címen a
+repó neve, saját domainen (Settings → Pages → Custom domain) a gyökér – a kódhoz ilyenkor nem
+kell nyúlni, elég újrafuttatni a workflow-t. Helyi kipróbálás:
 
 ```bash
-PAGES_BASE_PATH=/mono-webshop-demo npm run build   # az eredmény az out/ mappában
+PAGES_BASE_PATH=/mono-webshop-demo npm run build   # github.io alútvonal, az eredmény: out/
+PAGES_BASE_PATH=/ npm run build                    # saját domain (gyökér)
 ```
 
 ## WooCommerce-átállás

@@ -23,12 +23,16 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - id: pages
+        uses: actions/configure-pages@v5
       - run: npm ci
       - run: npm test
       - run: npm run build
         env:
-          # Az oldal a https://<fiók>.github.io/<repó>/ alútvonalon fut.
-          PAGES_BASE_PATH: /${{ github.event.repository.name }}
+          # A GitHub Pages beállításából jön: a github.io címen "/<repó>",
+          # saját domainen üres. Üres helyett "/" megy át, hogy a változó
+          # mindig létezzen – a next.config.ts a záró perjelet levágja.
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path || '/' }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
