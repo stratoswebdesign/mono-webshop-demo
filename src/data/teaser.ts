@@ -41,6 +41,12 @@ export const teaser = {
   /** A leiratkozás módja – az adatkezelési oldalon jelenik meg. */
   unsubscribe:
     "Minden hírlevelünk alján ott a leiratkozó link: ezzel bármikor leiratkozhatsz, és onnantól nem írunk.",
+  /** A mono nyilvános címe: a hírlevelek feladója, és ide írva is lehet leiratkozni vagy törlést kérni. */
+  contactEmail: "hello@bymono.hu",
+  contact: {
+    before: "E-mailben is kérheted: írj a ",
+    after: " címre, és leiratkoztatunk, vagy ha kéred, töröljük a címedet.",
+  },
   /** Az adatkezelő – az adatkezelési oldalon jelenik meg. */
   controller: "Reverb Content Kft.",
   /** Hol tárolódnak a címek – tényállítás, a `signup.endpoint` vagy a levélküldő változásakor frissítendő. */

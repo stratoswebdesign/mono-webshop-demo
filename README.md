@@ -147,10 +147,11 @@ hivatkozott `/elonezet/` alútvonalon érhető el (keresőknek tiltva), hogy meg
   `functions/mono-resend-sync/index.ts` és `mono_signups.sql` (a már lefuttatott migrációk
   olvasható másolata); a weboldal buildjének nem része.
 - **Adatkezelés:** az `/adatkezeles` oldal csak azt állítja, amit az űrlap tesz. Az adatkezelő
-  neve és a tárolás helye a `data/teaser.ts`-ben van (`controller`, `storage`); a megőrzési idő,
-  az adatkezelő további adatai, a leiratkozás módja és a teljes tájékoztató a
-  `src/data/pending.ts` mezőiből jön (`signup`, `controller`, `contact`, `legal`), amíg nincsenek
-  kitöltve, „Véglegesítésre vár” jelölést kapnak.
+  neve, a tárolás helye és a leiratkozásra, törlésre szolgáló e-mail-cím a `data/teaser.ts`-ben
+  van (`controller`, `storage`, `contactEmail`); a megőrzési idő, az adatkezelő további adatai és
+  a teljes tájékoztató a `src/data/pending.ts` mezőiből jön (`signup`, `controller`, `legal`),
+  amíg nincsenek kitöltve, „Véglegesítésre vár” jelölést kapnak. A `contactEmail` címre érkező
+  levelek a Resend-fiók postafiókjába futnak be.
 - **Kikapcsolás:** nyitáskor a workflow-ból a „Hamarosan” lépés törölhető, a webshop buildje
   pedig az `/elonezet` nélküli alútvonalra állítható vissza.
 

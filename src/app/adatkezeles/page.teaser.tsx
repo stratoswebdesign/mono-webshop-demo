@@ -52,8 +52,12 @@ export default function PrivacyPage() {
           <div>
             <dt className="label text-[0.625rem] text-muted">Leiratkozás és törlés</dt>
             <dd className="copy mt-2">{teaser.unsubscribe}</dd>
-            <dd className="mt-3">
-              <PendingNote field="contact" />
+            <dd className="copy mt-3">
+              {teaser.contact.before}
+              <a href={`mailto:${teaser.contactEmail}`} className="link-line text-fg">
+                {teaser.contactEmail}
+              </a>
+              {teaser.contact.after}
             </dd>
           </div>
           <div>
