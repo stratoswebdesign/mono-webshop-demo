@@ -1,27 +1,32 @@
 /**
  * A „hamarosan” oldal szövegei és a feliratkozás beállítása – egy helyen.
  *
+ * A feliratkozás hírlevélre (e-mail marketingre) szól, nem csak a nyitás
+ * egyszeri jelzésére – a hozzájárulás szövege ezt ki is mondja.
+ *
  * Az oldal szándékosan nem ígér dátumot, kedvezményt vagy elsőbbséget, és a
  * termékről sem állít semmit: csak annyit mond, hogy valami készül.
  */
 export const teaser = {
   title: "mono – hamarosan",
-  description: "Valami készül. Add meg az e-mail-címed, és szólunk, amikor megnyitunk.",
+  description:
+    "Valami készül. Iratkozz fel a mono hírlevelére: szólunk a nyitásról, és megírjuk az újdonságokat.",
   label: "hamarosan",
   statement: "valami készül.",
-  lede: "Add meg az e-mail-címed, és szólunk, amikor megnyitunk.",
+  lede: "Iratkozz fel a hírlevelünkre: szólunk a nyitásról, és megírjuk a mono újdonságait.",
   emailLabel: "E-mail-cím",
-  submit: "Értesítést kérek",
+  submit: "Feliratkozom",
   sending: "Küldés",
-  /** A hozzájárulás szövege – a cél megnevezésével. A link a tájékoztatóra mutat. */
+  /** A hozzájárulás szövege – a cél (hírlevél, ajánlatok) megnevezésével. A link a tájékoztatóra mutat. */
   consent: {
-    before: "A feliratkozással elfogadod az ",
+    before:
+      "A feliratkozással hozzájárulsz, hogy a mono híreiről és ajánlatairól e-mailt küldjünk neked, és elfogadod az ",
     link: "adatkezelési tájékoztatót",
-    after: ". A címedet csak arra használjuk, hogy a nyitásról értesítsünk.",
+    after: ". Bármikor leiratkozhatsz.",
   },
   done: {
     statement: "köszönjük.",
-    text: "Szólunk, amikor megnyitunk.",
+    text: "Feliratkoztál a mono hírlevelére.",
   },
   errors: {
     empty: "Add meg az e-mail-címed.",
@@ -30,6 +35,12 @@ export const teaser = {
     unavailable: "A feliratkozás még nincs bekötve, ezért a címedet nem mentettük el.",
   },
   posterAlt: "mono üveg az éjjeliszekrényen, lámpafényben",
+  /** Mire használjuk a címet – az adatkezelési oldalon jelenik meg. */
+  purpose:
+    "Hírlevelet küldünk rá: szólunk, amikor a mono megnyit, és utána is megírjuk a mono híreit és ajánlatait.",
+  /** A leiratkozás módja – az adatkezelési oldalon jelenik meg. */
+  unsubscribe:
+    "Minden hírlevelünk alján ott a leiratkozó link: ezzel bármikor leiratkozhatsz, és onnantól nem írunk.",
   /** Az adatkezelő – az adatkezelési oldalon jelenik meg. */
   controller: "Reverb Content Kft.",
   /** Hol tárolódnak a címek – tényállítás, a `signup.endpoint` változásakor frissítendő. */

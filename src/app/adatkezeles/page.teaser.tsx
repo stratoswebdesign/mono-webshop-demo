@@ -6,7 +6,7 @@ import { teaser } from "@/data/teaser";
 
 export const metadata: Metadata = {
   title: "Adatkezelés",
-  description: "Mi történik az e-mail-címeddel, ha feliratkozol a mono értesítésére.",
+  description: "Mi történik az e-mail-címeddel, ha feliratkozol a mono hírlevelére.",
 };
 
 /**
@@ -30,9 +30,7 @@ export default function PrivacyPage() {
           </div>
           <div>
             <dt className="label text-[0.625rem] text-muted">Mire használjuk</dt>
-            <dd className="copy mt-2">
-              Egyetlen dologra: hogy értesítsünk, amikor a mono megnyit.
-            </dd>
+            <dd className="copy mt-2">{teaser.purpose}</dd>
           </div>
           <div>
             <dt className="label text-[0.625rem] text-muted">Hol tároljuk</dt>
@@ -53,6 +51,7 @@ export default function PrivacyPage() {
           </div>
           <div>
             <dt className="label text-[0.625rem] text-muted">Leiratkozás és törlés</dt>
+            <dd className="copy mt-2">{teaser.unsubscribe}</dd>
             <dd className="mt-3">
               <PendingNote field="contact" />
             </dd>
