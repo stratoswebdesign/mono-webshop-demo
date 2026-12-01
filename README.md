@@ -138,6 +138,14 @@ hivatkozott `/elonezet/` alútvonalon érhető el (keresőknek tiltva), hogy meg
   olvasni, módosítani, törölni nem; a fejlécben lévő kulcs nyilvános (publishable), nem titok.
   A feliratkozók a Supabase felületén, a táblában láthatók. Ha az `endpoint` `null`, az űrlap
   nem ment és nem küld semmit, és ezt ki is írja. A böngésző a címet nem tárolja.
+- **Hírlevél (Resend):** a feliratkozás e-mail marketingre szól. Beszúrás után egy trigger
+  megszólítja a `mono-resend-sync` edge functiont, amely a várakozó címeket névjegyként a Resend
+  „mono – hírlevél” szegmensébe teszi; ami elakad, azt félóránként újrapróbálja. A function a
+  Supabase-projekt `RESEND_API_KEY` titkával éri el a Resendet – amíg ez nincs beállítva, a címek
+  a táblában várnak. Leiratkozni a hírlevelek leiratkozó linkjével lehet, ezt a Resend kezeli
+  (aki leiratkozott, azt az átküldés nem iratja vissza). A forrás a `supabase/` mappában van:
+  `functions/mono-resend-sync/index.ts` és `mono_signups.sql` (a már lefuttatott migrációk
+  olvasható másolata); a weboldal buildjének nem része.
 - **Adatkezelés:** az `/adatkezeles` oldal csak azt állítja, amit az űrlap tesz. Az adatkezelő
   neve és a tárolás helye a `data/teaser.ts`-ben van (`controller`, `storage`); a megőrzési idő,
   az adatkezelő további adatai, a leiratkozás módja és a teljes tájékoztató a

@@ -43,9 +43,9 @@ export const teaser = {
     "Minden hírlevelünk alján ott a leiratkozó link: ezzel bármikor leiratkozhatsz, és onnantól nem írunk.",
   /** Az adatkezelő – az adatkezelési oldalon jelenik meg. */
   controller: "Reverb Content Kft.",
-  /** Hol tárolódnak a címek – tényállítás, a `signup.endpoint` változásakor frissítendő. */
+  /** Hol tárolódnak a címek – tényállítás, a `signup.endpoint` vagy a levélküldő változásakor frissítendő. */
   storage:
-    "A címedet és a feliratkozás időpontját a Supabase adatbázis-szolgáltatásában tároljuk, az Európai Unióban (Frankfurt) működő szerveren. Mást az űrlap nem rögzít.",
+    "A címedet és a feliratkozás időpontját a Supabase adatbázis-szolgáltatásában tároljuk, az Európai Unióban (Frankfurt) működő szerveren. A hírleveleket a Resend levélküldő szolgáltatással küldjük, ezért a címed oda is átkerül. Mást az űrlap nem rögzít.",
 };
 
 export const signup: {
