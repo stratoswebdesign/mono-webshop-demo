@@ -6,6 +6,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev"],
       "port": 3000
+    },
+    {
+      "name": "mono-teaser",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev:teaser"],
+      "port": 3001
     }
   ]
 }

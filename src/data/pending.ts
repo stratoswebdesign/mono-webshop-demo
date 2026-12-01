@@ -19,7 +19,9 @@ export type PendingKey =
   | "legal"
   | "payment"
   | "delivery"
-  | "brandStory";
+  | "brandStory"
+  | "signup"
+  | "controller";
 
 export interface PendingField {
   /** A mező megnevezése a felületen. */
@@ -84,6 +86,16 @@ export const pendingContent: Record<PendingKey, PendingField> = {
   brandStory: {
     label: "A márka háttere",
     note: "Az alapítás története és a márka mögött állók bemutatása feltöltés alatt áll.",
+    text: null,
+  },
+  signup: {
+    label: "A feliratkozók adatainak megőrzése",
+    note: "Az, hogy a feliratkozók e-mail-címét mennyi ideig őrizzük meg, feltöltés alatt áll.",
+    text: null,
+  },
+  controller: {
+    label: "Az adatkezelő adatai",
+    note: "Az adatkezelő székhelye és nyilvántartási adatai feltöltés alatt állnak.",
     text: null,
   },
 };

@@ -27,12 +27,23 @@ jobs:
         uses: actions/configure-pages@v5
       - run: npm ci
       - run: npm test
-      - run: npm run build
+      # Az alútvonal a GitHub Pages beállításából jön: a github.io címen
+      # "/<repó>", saját domainen üres – kódot ehhez nem kell módosítani.
+      #
+      # 1. A teljes webshopdemó egy sehonnan nem hivatkozott alútvonalra
+      #    épül (…/elonezet/), keresőknek tiltva.
+      - name: Webshopdemó (…/elonezet/)
+        run: npm run build && mv out demo-out
         env:
-          # A GitHub Pages beállításából jön: a github.io címen "/<repó>",
-          # saját domainen üres. Üres helyett "/" megy át, hogy a változó
-          # mindig létezzen – a next.config.ts a záró perjelet levágja.
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}/elonezet
+      # 2. A gyökérre a „hamarosan” oldal kerül (SITE_MODE=teaser). Üres
+      #    alútvonal helyett "/" megy át, hogy a változó mindig létezzen –
+      #    a next.config.ts a záró perjelet levágja.
+      - name: „Hamarosan” oldal (gyökér)
+        run: npm run build:teaser && mv demo-out out/elonezet
+        env:
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path || '/' }}
+          PAGES_ORIGIN: ${{ steps.pages.outputs.origin }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out

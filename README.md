@@ -118,6 +118,34 @@ PAGES_BASE_PATH=/mono-webshop-demo npm run build   # github.io alútvonal, az er
 PAGES_BASE_PATH=/ npm run build                    # saját domain (gyökér)
 ```
 
+## „Hamarosan” kiadás (teaser)
+
+Amíg a webshop nem nyit meg, a közzétett oldal gyökerén egyetlen képernyő áll: az üveg az esti
+jelenetben, egy mondat és egy e-mail-mező. A teljes webshopdemó közben a sehonnan nem
+hivatkozott `/elonezet/` alútvonalon érhető el (keresőknek tiltva), hogy meg lehessen mutatni.
+
+- **Hogyan épül:** `SITE_MODE=teaser` mellett csak a `*.teaser.tsx` útvonalfájlok számítanak
+  oldalnak (`src/app/layout.teaser.tsx`, `page.teaser.tsx`, `not-found.teaser.tsx`,
+  `adatkezeles/page.teaser.tsx`), a webshop oldalai ki sem épülnek. A rendes buildben ugyanezek
+  a fájlok nem útvonalak. A workflow mindkettőt megépíti, és egymásba illeszti.
+- **Helyben:** `npm run dev:teaser` → http://localhost:3001 (a `npm run dev` közben ne fusson,
+  a kettő ugyanabba a `.next` mappába dolgozik).
+- **Szövegek:** `src/data/teaser.ts`. Az oldal szándékosan nem ígér dátumot, kedvezményt vagy
+  elsőbbséget.
+- **Feliratkozás:** `src/lib/signup.ts` küldi a címet a `data/teaser.ts` `signup.endpoint`
+  címére (POST, JSON: `{ "email": "…" }`) a `signup.headers` fejlécekkel. A cél egy
+  Supabase-tábla (`mono_signups`: e-mail-cím + időpont), amelybe a látogató csak beszúrni tud –
+  olvasni, módosítani, törölni nem; a fejlécben lévő kulcs nyilvános (publishable), nem titok.
+  A feliratkozók a Supabase felületén, a táblában láthatók. Ha az `endpoint` `null`, az űrlap
+  nem ment és nem küld semmit, és ezt ki is írja. A böngésző a címet nem tárolja.
+- **Adatkezelés:** az `/adatkezeles` oldal csak azt állítja, amit az űrlap tesz. Az adatkezelő
+  neve és a tárolás helye a `data/teaser.ts`-ben van (`controller`, `storage`); a megőrzési idő,
+  az adatkezelő további adatai, a leiratkozás módja és a teljes tájékoztató a
+  `src/data/pending.ts` mezőiből jön (`signup`, `controller`, `contact`, `legal`), amíg nincsenek
+  kitöltve, „Véglegesítésre vár” jelölést kapnak.
+- **Kikapcsolás:** nyitáskor a workflow-ból a „Hamarosan” lépés törölhető, a webshop buildje
+  pedig az `/elonezet` nélküli alútvonalra állítható vissza.
+
 ## WooCommerce-átállás
 
 Lásd: [docs/woocommerce-atallas.md](docs/woocommerce-atallas.md).

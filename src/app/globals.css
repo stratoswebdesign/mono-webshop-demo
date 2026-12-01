@@ -114,6 +114,12 @@ body {
   outline-offset: 4px;
 }
 
+/* Programból fókuszált, nem kattintható elem (pl. visszaigazolás címe):
+   a képernyőolvasónak szól, keret nem kell köré. */
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
 button,
 summary,
 [role="button"] {
@@ -377,6 +383,66 @@ button:disabled {
     --ax: 0.5;
     --ay: 0.5;
   }
+
+  /* „Hamarosan” oldal: az üveg közelről, a kupaktól a címkéig. Álló kijelzőn
+     középen, a szöveg fölött; fekvőn jobbra tolva, a szöveg mellett. */
+  .stage-teaser {
+    --zoom: 4.6;
+    --ax: 0.5;
+    --ay: 0.3;
+  }
+
+  /* Itt a nagyítás a színpad magasságához mért: az üveg ugyanakkora marad
+     keskeny és nagyon széles kijelzőn is (a 3D ugyanígy számol, Teaser.tsx). */
+  .stage-teaser .stage-poster {
+    --s: calc(100cqh * var(--zoom));
+  }
+
+  @media (min-aspect-ratio: 1/1) {
+    .stage-teaser {
+      --zoom: 5.15;
+      --ax: 0.64;
+      --ay: 0.66;
+    }
+  }
+}
+
+/* A szöveg alatti sötétítés a „hamarosan” oldalon – a kép része marad.
+   Feliratkozás után visszahúzódik, hogy az üveg egészben látsszon. */
+.teaser-scrim {
+  transition: opacity 2.4s var(--ease-quiet);
+}
+
+.teaser-scrim[data-done="true"] {
+  opacity: 0.4;
+}
+
+.teaser-scrim {
+  background: linear-gradient(
+    to top,
+    rgb(14 13 11 / 0.98) 0%,
+    rgb(14 13 11 / 0.95) 38%,
+    rgb(14 13 11 / 0.6) 51%,
+    transparent 66%
+  );
+}
+
+@media (min-aspect-ratio: 1/1) {
+  .teaser-scrim {
+    background:
+      linear-gradient(to top, rgb(14 13 11 / 0.6) 0%, transparent 45%),
+      linear-gradient(to right, rgb(14 13 11 / 0.45) 0%, transparent 55%);
+  }
+}
+
+/* Képre ültetett mező: a vonal a szöveg színéből kap halvány árnyalatot. */
+.field-input.field-on-scene {
+  border-color: color-mix(in srgb, var(--fg) 42%, transparent);
+}
+
+.field-input.field-on-scene:hover,
+.field-input.field-on-scene:focus-visible {
+  border-color: var(--fg);
 }
 
 .stage-canvas {
