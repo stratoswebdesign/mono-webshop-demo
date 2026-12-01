@@ -24,37 +24,54 @@ const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
+/** Egy Resend-hívás állapotkódja; a választörzset nem olvassuk be (cím ne kerüljön a memóriába, naplóba). */
+async function call(url: string, init: RequestInit): Promise<number> {
+  const response = await fetch(url, init);
+  await response.body?.cancel();
+  return response.status;
+}
+
 type Outcome = "synced" | "rate_limited" | "failed";
 
 async function push(key: string, email: string): Promise<Outcome> {
   const headers = {
     Authorization: `Bearer ${key}`,
     "Content-Type": "application/json",
-    "User-Agent": "mono-resend-sync/1.0",
+    "User-Agent": "mono-resend-sync/1.1",
   };
+  const contact = `${API}/contacts/${encodeURIComponent(email)}`;
 
-  // 1. Új névjegy, rögtön a mono szegmensében. A feliratkozási állapotot nem küldjük:
-  //    új névjegynél az alapérték a „feliratkozva”, meglévőnél pedig nem írhatjuk felül.
-  const created = await fetch(`${API}/contacts`, {
-    method: "POST",
-    headers,
-    body: JSON.stringify({ email, segments: [{ id: SEGMENT_ID }] }),
-  });
-  if (created.ok) return "synced";
-  if (created.status === 429) return "rate_limited";
-
-  // 2. A cím már névjegy a fiókban (például másik listáról): csak a szegmenshez adjuk.
-  //    Aki korábban leiratkozott, az leiratkozva marad.
+  // 1. Névjegy-e már a cím a fiókban (például egy másik listáról)?
+  //    Ezt előre meg kell nézni: a létrehozó hívás (POST /contacts) meglévő névjegynél felülír,
+  //    és a leiratkozást is visszaállítja „feliratkozva” állapotra – éles próba mutatta ki.
+  //    A leiratkozás a fiókban minden listára érvényes, ezért meglévő névjegyet nem írunk felül.
+  const lookup = await call(contact, { headers });
+  if (lookup === 429) return "rate_limited";
   await sleep(PAUSE_MS);
-  const added = await fetch(`${API}/contacts/${encodeURIComponent(email)}/segments/${SEGMENT_ID}`, {
-    method: "POST",
-    headers,
-  });
-  if (added.ok) return "synced";
-  if (added.status === 429) return "rate_limited";
 
-  // A naplóba csak állapotkód kerül, cím nem.
-  console.error(`resend: create ${created.status}, add-to-segment ${added.status}`);
+  // 2a. Még nem névjegy: létrehozzuk, rögtön a mono szegmensében (alapértéke: feliratkozva).
+  if (lookup === 404) {
+    const created = await call(`${API}/contacts`, {
+      method: "POST",
+      headers,
+      body: JSON.stringify({ email, segments: [{ id: SEGMENT_ID }] }),
+    });
+    if (created >= 200 && created < 300) return "synced";
+    if (created === 429) return "rate_limited";
+    console.error(`resend: lookup 404, create ${created}`); // a naplóba csak állapotkód kerül, cím nem
+    return "failed";
+  }
+
+  // 2b. Már névjegy: csak a szegmenshez adjuk. Aki korábban leiratkozott, az leiratkozva marad.
+  if (lookup >= 200 && lookup < 300) {
+    const added = await call(`${contact}/segments/${SEGMENT_ID}`, { method: "POST", headers });
+    if (added >= 200 && added < 300) return "synced";
+    if (added === 429) return "rate_limited";
+    console.error(`resend: lookup ${lookup}, add-to-segment ${added}`);
+    return "failed";
+  }
+
+  console.error(`resend: lookup ${lookup}`);
   return "failed";
 }
 
