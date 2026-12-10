@@ -54,7 +54,6 @@ function mono_run_setup(): array
         'woocommerce_enable_reviews' => 'no',
         'woocommerce_manage_stock' => 'yes',
         'woocommerce_hold_stock_minutes' => 60,
-        'woocommerce_coming_soon' => 'no',
     ];
     foreach ($options as $name => $value) {
         update_option($name, $value);
@@ -192,6 +191,12 @@ function mono_run_setup(): array
             $log[] = "Oldal létrehozva: /{$slug}/";
         } else {
             $ids[$slug] = $page->ID;
+            /* A WooCommerce blokkos kosarat/pénztárat hoz létre; a magyar pluginok (SimplePay,
+               Számlázz.hu, csomagpontok, HuCommerce) a klasszikus shortcode-os változattal működnek. */
+            if (in_array($slug, ['kosar', 'penztar', 'fiokom'], true) && !has_shortcode($page->post_content, 'woocommerce_' . ['kosar' => 'cart', 'penztar' => 'checkout', 'fiokom' => 'my_account'][$slug])) {
+                wp_update_post(['ID' => $page->ID, 'post_content' => $body]);
+                $log[] = "Oldal átállítva klasszikus WooCommerce shortcode-ra: /{$slug}/";
+            }
         }
     }
     update_option('show_on_front', 'page');
