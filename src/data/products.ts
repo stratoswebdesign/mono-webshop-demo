@@ -104,10 +104,10 @@ export const products: Record<ProductId, Product> = {
       { label: "Doboz", value: "Törtfehér texturált papírdoboz" },
     ],
     cardImage: {
-      src: "/images/reggel-close.webp",
+      src: "/images/reggel-card.webp",
       alt: "mono menthol drops üveg kőpulton, reggeli napfényben",
-      width: 1500,
-      height: 1950,
+      width: 1800,
+      height: 2000,
     },
     thumbImage: {
       src: "/images/reggel-close.webp",
@@ -137,8 +137,14 @@ export const products: Record<ProductId, Product> = {
       {
         src: "/images/reggel-napfeny.webp",
         alt: "mono menthol drops üveg a fürdőszobai kőpulton, a falon ablakfénnyel",
-        width: 1122,
-        height: 1402,
+        width: 1800,
+        height: 2250,
+      },
+      {
+        src: "/images/reggel-studio.webp",
+        alt: "mono menthol drops üveg kőszínű műtermi háttér előtt",
+        width: 1800,
+        height: 2000,
       },
     ],
     pending: sharedPending,
@@ -166,10 +172,10 @@ export const products: Record<ProductId, Product> = {
       { label: "Doboz", value: "Mély erdőzöld texturált papírdoboz" },
     ],
     cardImage: {
-      src: "/images/este-close.webp",
+      src: "/images/este-card.webp",
       alt: "mono sleep üveg diófa éjjeliszekrényen, lámpafényben",
-      width: 1500,
-      height: 1950,
+      width: 1800,
+      height: 2000,
     },
     thumbImage: {
       src: "/images/este-close.webp",
@@ -198,9 +204,15 @@ export const products: Record<ProductId, Product> = {
       },
       {
         src: "/images/este-ejjeliszekreny.webp",
-        alt: "mono sleep üveg az éjjeliszekrényen, mellette párna és takaró",
-        width: 1122,
-        height: 1402,
+        alt: "mono sleep üveg a diófa éjjeliszekrényen, mellette az ágy és a párna",
+        width: 1800,
+        height: 2250,
+      },
+      {
+        src: "/images/este-studio.webp",
+        alt: "mono sleep üveg kőszínű műtermi háttér előtt",
+        width: 1800,
+        height: 2000,
       },
     ],
     pending: sharedPending,
@@ -220,10 +232,10 @@ export const products: Record<ProductId, Product> = {
       "Mindkét üveg 30 ml-es, a saját dobozában.",
     ],
     cardImage: {
-      src: "/images/paros-close.webp",
+      src: "/images/paros-card.webp",
       alt: "mono menthol drops és mono sleep üveg egymás mellett",
-      width: 1500,
-      height: 1950,
+      width: 1800,
+      height: 2000,
     },
     thumbImage: {
       src: "/images/paros-close.webp",
@@ -239,9 +251,9 @@ export const products: Record<ProductId, Product> = {
     },
     boxImage: {
       src: "/images/paros-csomag.webp",
-      alt: "A két üveg a dobozaikkal",
-      width: 1568,
-      height: 1003,
+      alt: "A két üveg a dobozaikkal, a dobozokon a dombornyomott vonal",
+      width: 2400,
+      height: 1100,
     },
   },
 };

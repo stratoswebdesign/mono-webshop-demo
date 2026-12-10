@@ -9,6 +9,12 @@ Jelenetek renderelése a weboldalhoz.
            plate  – háttérkép az üveg nélkül, de az árnyékával és fényfoltjával
            env    – körpanoráma (EXR) az üveg helyéről, a böngészős 3D megvilágításához
            all    – still + plate + env
+           close, macro-label, macro-cap, macro-base – közelik a galériába
+           card   – kártyakép a termékcsempéhez: az üveg távolabbról, körülötte a jelenet
+           studio – (reggel, este) az üveg egyedül, a páros kép műtermében és fényében
+           napfeny – (reggel) az üveg a kőpulton, a falon az ablak fényfoltjával
+           ejjeliszekreny – (este) az üveg az éjjeliszekrényen, mellette párna és takaró
+           csomag – (paros) a két doboz és a két üveg, széles kép a csomagolás-szekcióhoz
 """
 import json
 import math
@@ -40,9 +46,18 @@ def bottle_objects(info):
     return [obj for parts in info["bottles"] for obj in parts.values()]
 
 
+def build(scene):
+    """A jelenet díszlete. A stúdió- és a csomagoláskép a páros műtermében készül."""
+    if WHAT == "studio":
+        return scenes.studio(scene, {"reggel": "classic", "este": "sleep"}[NAME])
+    if WHAT == "csomag":
+        return scenes.csomag(scene)
+    return scenes.SCENES[NAME](scene)
+
+
 def main():
     scene = R.reset_scene()
-    info = scenes.SCENES[NAME](scene)
+    info = build(scene)
     cam = scenes._camera(scene)
     objs = bottle_objects(info)
 
@@ -57,13 +72,32 @@ def main():
         "macro-label": ((0.05, -0.150, 0.040), (0.006, -0.0166, 0.0295), 100, 13.0, 1800, 1200),
         "macro-cap": ((0.055, -0.150, 0.118), (0.0, -0.004, 0.093), 100, 7.1, 1800, 1200),
         "macro-base": ((-0.05, -0.165, 0.03), (0.0, -0.008, 0.012), 100, 6.3, 1800, 1200),
+        # Kártyakép (termékcsempe): az üveg távolabbról, körülötte a jelenet. Az üveg a kép
+        # közepe fölött áll, mert a csempe alján szövegsáv van.
+        "card": ((0.09, -0.68, 0.15), (0.0, 0.0, 0.036), 85, 8.0, 1800, 2000),
+        "studio": ((0.09, -0.68, 0.15), (0.0, 0.0, 0.036), 85, 8.0, 1800, 2000),
     }
-    if WHAT in shots:
+    # Jelenetenként eltérő, illetve csak egy jelenetben értelmezett felvételek
+    scene_shots = {
+        ("paros", "card"): ((0.045, -0.76, 0.15), (0.0, 0.0, 0.036), 85, 8.0, 1800, 2000),
+        # Este balról nézünk: a lámpafény elölről éri a címkét, jobbra befér a párna széle
+        ("este", "card"): ((-0.22, -0.62, 0.15), (0.025, 0.0, 0.036), 75, 8.0, 1800, 2000),
+        ("reggel", "napfeny"): ((-0.15, -0.74, 0.19), (0.055, 0.10, 0.075), 58, 8.0, 1800, 2250),
+        ("este", "ejjeliszekreny"): ((-0.20, -0.60, 0.17), (0.12, 0.06, 0.055), 58, 4.0, 1800, 2250),
+        ("paros", "csomag"): ((0.0, -1.90, 0.21), (0.0, 0.0, 0.028), 85, 8.0, 2400, 1100),
+    }
+    # Ezeken a felvételeken az élesség az üveg elején (a címke síkján) van, nem a közepén
+    label_focus = {"card", "studio", "napfeny", "ejjeliszekreny", "csomag"}
+    if WHAT in shots or (NAME, WHAT) in scene_shots:
         # Közeli felvételek: az üveg részletei a jelenet fényében.
-        location, target, lens, fstop, width, height = shots[WHAT]
+        location, target, lens, fstop, width, height = scene_shots.get((NAME, WHAT)) or shots[WHAT]
         focus = (scenes.Vector(target) - scenes.Vector(location)).length
         if len(info["bottles"]) == 2 and WHAT == "close":
             location = (0.03, -0.46, 0.105)
+        if WHAT in label_focus:
+            front = info["bottles"][0]["Label"].parent.location
+            point = scenes.Vector((front.x, front.y - 0.0165, 0.045))
+            focus = (point - scenes.Vector(location)).length
         cam_close = R.add_camera(scene, "Close", location, target, lens=lens, fstop=fstop, focus=focus)
         scene.camera = cam_close
         R.use_cycles(scene, samples=opt("--samples", 256))

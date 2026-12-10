@@ -19,4 +19,12 @@ run reggel macro-cap --samples 256
 run reggel macro-base --samples 256
 run este macro-label --samples 256
 run este macro-cap --samples 256
+for scene in reggel este paros; do
+  run "$scene" card --samples 256
+done
+run reggel studio --samples 256
+run este studio --samples 256
+run reggel napfeny --samples 256
+run este ejjeliszekreny --samples 256
+run paros csomag --samples 256
 echo "=== MINDEN KÉSZ $(date +%H:%M:%S)" >> "$LOG"

@@ -3,8 +3,10 @@ A termékutazás jelenetei. Mindhárom ugyanazzal a kamerával készül, így az
 üveg a képen mindig ugyanott áll – csak a világ változik körülötte.
 
   reggel – travertin fürdőszobapult, vakolt fal, ablakon beeső reggeli nap
-  este   – diófa éjjeliszekrény, lámpafény, párna és takaró a háttérben
+  este   – diófa éjjeliszekrény, lámpafény, mellette az ágy párnával és takaróval
   paros  – semleges műterem, a két üveg egymás mellett
+
+A páros műterme adja a termékoldalak stúdióképét (egy üveg) és a csomagolásképet (dobozokkal) is.
 """
 import math
 import random
@@ -13,6 +15,7 @@ import bpy
 from mathutils import Vector
 
 from . import bottle
+from . import box
 from . import materials as m
 from . import render as R
 
@@ -156,6 +159,19 @@ def _pillow(name, location, size, rotation, material, seed=1):
     disp.texture = tex
     disp.strength = 0.05
     disp.mid_level = 0.5
+    # Apró gyűrődések a nagy formán: sűrűbb háló + finom, torzított zaj
+    fine = obj.modifiers.new("Fine", "SUBSURF")
+    fine.levels = 2
+    fine.render_levels = 2
+    creases = bpy.data.textures.new(f"{name}Creases", "DISTORTED_NOISE")
+    creases.noise_scale = 0.06
+    creases.distortion = 1.2
+    creases.noise_basis = "VORONOI_F2"
+    creases.noise_distortion = "ORIGINAL_PERLIN"
+    wrinkle = obj.modifiers.new("Creases", "DISPLACE")
+    wrinkle.texture = creases
+    wrinkle.strength = 0.0035
+    wrinkle.mid_level = 0.5
     for poly in obj.data.polygons:
         poly.use_smooth = True
     obj.data.materials.append(material)
@@ -172,6 +188,8 @@ def este(scene):
            material=m.plaster((0.060, 0.047, 0.038, 1), "WallNight"))
     _plane("Floor", 6.0, 6.0, (0, 0, -0.5), material=m.matte("FloorDark", (0.02, 0.016, 0.013, 1)))
     cloth = m.linen()
+    # Az ágy: matrac lepedővel, a párna és a takaró ezen fekszik (nem lóg a levegőben)
+    _box("Mattress", (1.5, 1.6, 0.30), (1.0, -0.46, -0.205), cloth, bevel=0.045)
     _pillow("Pillow", (0.47, 0.13, 0.035), (0.5, 0.32, 0.17), (0.14, -0.1, 0.3), cloth)
     _pillow("Duvet", (0.62, -0.42, -0.05), (0.66, 0.7, 0.14), (0.05, 0.12, -0.2), cloth, seed=3)
 
@@ -215,8 +233,8 @@ def este(scene):
     return {"bottles": [parts]}
 
 
-def paros(scene):
-    """Semleges műterem: ívelt, kőszínű háttér, puha oldalfény, a két üveg."""
+def _studio(scene):
+    """Semleges műterem: ívelt, kőszínű háttér, puha oldalfény."""
     R.color_management(scene, exposure=0.0)
     paper = m.plaster((0.40, 0.355, 0.295, 1), "Backdrop")
     paper.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.82
@@ -244,11 +262,52 @@ def paros(scene):
     R.set_world(scene, (0.35, 0.33, 0.31), 0.25)
     R.add_area_light(scene, "Key", (-0.75, -0.55, 0.62), (0, 0, 0.06), 34.0, 0.7, 1.0, color=(1.0, 0.93, 0.84))
     R.add_area_light(scene, "Rim", (0.62, 0.22, 0.36), (0, 0, 0.07), 9.0, 0.16, 0.6, color=(1.0, 0.97, 0.94))
+
+
+def paros(scene):
+    """Semleges műterem, a két üveg egymás mellett."""
+    _studio(scene)
     root_a, parts_a = bottle.build_bottle("classic", "BottleClassic")
     root_a.location.x = -PAIR_OFFSET
     root_b, parts_b = bottle.build_bottle("sleep", "BottleSleep")
     root_b.location.x = PAIR_OFFSET
     return {"bottles": [parts_a, parts_b]}
+
+
+def studio(scene, variant):
+    """Ugyanaz a műterem és fény, mint a páros képen – egy üveggel."""
+    _studio(scene)
+    root, parts = bottle.build_bottle(variant, "Bottle")
+    return {"bottles": [parts]}
+
+
+# A páros csomagolásképen a dobozok és az üvegek helye (m) és elforgatása (fok).
+# A dobozok kissé a súroló fény felé fordulnak, hogy a dombornyomott vonal kirajzolódjon.
+PACK_LAYOUT = {
+    "boxes": [("classic", (-0.031, 0.020), -14.0), ("sleep", (0.036, 0.035), -14.0)],
+    "bottles": [("classic", (-0.078, -0.030), 0.0), ("sleep", (0.084, -0.004), 0.0)],
+}
+
+
+def csomag(scene):
+    """A két doboz és a két üveg a műteremben: a dombornyomott vonal a dobozokon."""
+    _studio(scene)
+    # Keskeny fénysáv a dobozok fölött, kissé előttük: meredeken, szinte az előlapok síkjában
+    # súrolja a dobozokat, így a vaknyomás árnyékot vet. Az üvegek fölött halad el, nem takarják.
+    scene.objects["Key"].data.energy = 20.0
+    R.add_area_light(scene, "Rake", (-0.10, -0.07, 0.42), (0.0, 0.035, 0.06), 3.5, 0.40, 0.05,
+                     color=(1.0, 0.93, 0.84))
+    parts_all = []
+    for variant, (x, y), turn in PACK_LAYOUT["boxes"]:
+        root = box.build_box(variant, f"Box_{variant}")
+        root.location = (x, y, 0)
+        root.rotation_euler = (0, 0, math.radians(turn))
+    for variant, (x, y), turn in PACK_LAYOUT["bottles"]:
+        root, parts = bottle.build_bottle(variant, f"Bottle_{variant}")
+        root.location = (x, y, 0)
+        root.rotation_euler = (0, 0, math.radians(turn))
+        parts_all.append(parts)
+    return {"bottles": parts_all}
 
 
 SCENES = {"reggel": reggel, "este": este, "paros": paros}

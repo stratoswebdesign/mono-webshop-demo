@@ -25,7 +25,7 @@ for (const scene of ["reggel", "este", "paros"]) {
     await copyFile(env, path.join(journey, `${scene}-env.exr`));
     console.log("ok", `${scene}-env.exr`);
   }
-  for (const shot of ["close", "macro-label", "macro-cap", "macro-base"]) {
+  for (const shot of ["close", "macro-label", "macro-cap", "macro-base", "card", "studio", "napfeny", "ejjeliszekreny", "csomag"]) {
     const input = path.join(src, `${scene}-${shot}.png`);
     if (!(await exists(input))) continue;
     await sharp(input).webp({ quality: 88 }).toFile(path.join(images, `${scene}-${shot}.webp`));

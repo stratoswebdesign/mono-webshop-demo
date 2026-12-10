@@ -1,5 +1,6 @@
 // A dombornyomott vonal SVG-útvonalai a PHP-sablonoknak (inc/motif.json).
 import { writeFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { build } from "vite";
 
 const out = await build({
@@ -7,7 +8,8 @@ const out = await build({
   configFile: false,
   build: {
     write: false,
-    lib: { entry: new URL("../../../src/lib/motif.ts", import.meta.url).pathname, formats: ["es"], fileName: "m" },
+    // fileURLToPath: a .pathname URL-kódolt marad, így szóközös vagy ~ jeles mappában nem található a fájl
+    lib: { entry: fileURLToPath(new URL("../../../src/lib/motif.ts", import.meta.url)), formats: ["es"], fileName: "m" },
   },
 });
 const code = out[0].output[0].code;

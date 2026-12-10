@@ -26,8 +26,8 @@ export const routines: Record<Variant, Routine> = {
     heroImage: {
       src: "/images/reggel-napfeny.webp",
       alt: "mono menthol drops üveg kőpulton, a falon a felkelő nap fényével",
-      width: 1122,
-      height: 1402,
+      width: 1800,
+      height: 2250,
     },
     heroFocus: "50% 55%",
     moments: [
@@ -58,9 +58,9 @@ export const routines: Record<Variant, Routine> = {
       "Lekapcsolod a nagy lámpát, csak az éjjeli fény marad. A mono sleep a fa éjjeliszekrényen áll, a párna mellett.",
     heroImage: {
       src: "/images/este-ejjeliszekreny.webp",
-      alt: "mono sleep üveg fa éjjeliszekrényen, mellette párna és vastag takaró",
-      width: 1122,
-      height: 1402,
+      alt: "mono sleep üveg fa éjjeliszekrényen, mellette az ágy és a párna",
+      width: 1800,
+      height: 2250,
     },
     heroFocus: "45% 55%",
     moments: [
