@@ -1,0 +1,1 @@
+var e=null,t=0;function n(n){e=n,n&&t>0&&n.stop()}function r(){t+=1,document.body.style.overflow=`hidden`,e?.stop()}function i(){t=Math.max(0,t-1),t>0||(document.body.style.overflow=``,e?.start())}function a(){return e!==null&&e.isSmooth}export{i,n,a as r,r as t};

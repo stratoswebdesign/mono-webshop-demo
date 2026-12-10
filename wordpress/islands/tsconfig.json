@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "isolatedModules": true,
+    "types": ["vite/client"],
+    "paths": {
+      "@/lib/commerce/catalog": ["./src/shims/catalog.ts"],
+      "@/lib/commerce/cart-store": ["./src/shims/cart-store.ts"],
+      "@/components/site/SiteShell": ["./src/shims/shell.ts"],
+      "@/lib/asset": ["./src/shims/asset.ts"],
+      "@/app/fonts": ["./src/shims/fonts.ts"],
+      "next/link": ["./src/shims/link.tsx"],
+      "next/dynamic": ["./src/shims/dynamic.tsx"],
+      "@/*": ["../../src/*"]
+    }
+  },
+  "include": ["src", "vite.config.ts"]
+}

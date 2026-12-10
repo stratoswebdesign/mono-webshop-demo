@@ -1,0 +1,1 @@
+function e(e){let t=Math.round(e),n=Math.abs(t).toString().replace(/\B(?=(\d{3})+(?!\d))/g,`\xA0`);return`${t<0?`−`:``}${n} Ft`}export{e as t};

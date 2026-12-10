@@ -1,0 +1,300 @@
+/*
+ * A mono WordPress-téma stílusa.
+ *
+ * Alap: a demó src/app/globals.css-e változatlanul (a scripts/prepare.mjs
+ * emeli át a generated/ mappába). Erre jön rá, ami csak a WordPressben kell:
+ * betűk saját tárhelyről, a fejléc állapotai, a WooCommerce kosár-, pénztár-
+ * és fiókfelülete a demó pénztárának megjelenésével, és a jogi oldalak szövege.
+ */
+@import "tailwindcss" source(none);
+
+@source "../../mono-theme/**/*.php";
+@source "./**/*.{ts,tsx}";
+@source "../../../src/components/journey";
+@source "../../../src/components/scene";
+@source "../../../src/components/shop/AddToCartButton.tsx";
+
+@import "./generated/globals.css";
+@import "../../../node_modules/lenis/dist/lenis.css";
+
+/* ───────────── Betűk (saját tárhely, GDPR-barát) ───────────── */
+
+@font-face { font-family: "Outfit"; font-style: normal; font-weight: 300; font-display: swap; src: url("../fonts/outfit-latin-300-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Outfit"; font-style: normal; font-weight: 300; font-display: swap; src: url("../fonts/outfit-latin-ext-300-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Outfit"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/outfit-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Outfit"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/outfit-latin-ext-400-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Outfit"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/outfit-latin-500-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Outfit"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/outfit-latin-ext-500-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 300; font-display: swap; src: url("../fonts/cormorant-garamond-latin-300-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 300; font-display: swap; src: url("../fonts/cormorant-garamond-latin-ext-300-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/cormorant-garamond-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/cormorant-garamond-latin-ext-400-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+:root {
+  --font-outfit: "Outfit";
+  --font-cormorant: "Cormorant Garamond";
+}
+
+/* A WordPress admin-sávja ne takarja a rögzített fejlécet. */
+body.admin-bar .site-header { top: var(--wp-admin--admin-bar--height, 32px); }
+
+/* ───────────── Fejléc állapotai (site.ts állítja) ───────────── */
+
+.site-header { background: transparent; }
+.site-header[data-scrolled="true"],
+.site-header[data-menu="true"] { background: var(--bg); }
+.site-header[data-hidden="true"] { transform: translateY(-100%); }
+
+/* ───────────── Termékoldal ───────────── */
+
+.gallery-thumb {
+  position: relative;
+  height: 3.5rem;
+  width: 2.75rem;
+  flex-shrink: 0;
+  overflow: hidden;
+  opacity: 0.55;
+  transition: opacity 0.5s;
+}
+.gallery-thumb:hover,
+.gallery-thumb[aria-pressed="true"] { opacity: 1; }
+.gallery-thumb[aria-pressed="true"] { outline: 1px solid var(--fg); outline-offset: 3px; }
+
+/* Kiszerelésválasztó: a demó változatválasztójának hangján, rádiógombbal. */
+.size-option {
+  display: block;
+  min-width: 6.5rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--line);
+  cursor: pointer;
+  transition: border-color 0.4s var(--ease-quiet);
+}
+.size-option:hover { border-color: var(--muted); }
+.size-option:has(input:checked) { border-color: var(--fg); box-shadow: inset 0 0 0 1px var(--fg); }
+.size-option:has(input:disabled) { opacity: 0.4; cursor: not-allowed; }
+.size-option:has(input:focus-visible) { outline: 1px solid var(--fg); outline-offset: 4px; }
+
+dialog.drawer[aria-busy="true"] [data-drawer-body] { opacity: 0.6; transition: opacity 0.3s; }
+
+/* ───────────── Szöveges oldalak (ÁSZF, adatkezelés, impresszum) ───────────── */
+
+.prose-mono { font-size: 0.9375rem; line-height: 1.8; }
+.prose-mono > * + * { margin-top: 1.1em; }
+.prose-mono h2 { font-family: var(--font-serif); font-weight: 300; font-size: 1.75rem; line-height: 1.15; margin-top: 2.4em; text-transform: lowercase; }
+.prose-mono h3 { @apply label; margin-top: 2.2em; }
+.prose-mono a { @apply link-line; }
+.prose-mono ul { list-style: disc; padding-left: 1.25rem; }
+.prose-mono ol { list-style: decimal; padding-left: 1.25rem; }
+.prose-mono strong { font-weight: 400; }
+.prose-mono table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+.prose-mono th, .prose-mono td { border-bottom: 1px solid var(--line); padding: 0.6rem 0.75rem 0.6rem 0; text-align: left; vertical-align: top; }
+
+/* ───────────── WooCommerce: kosár, pénztár, fiók ─────────────
+   A WooCommerce saját stíluslapja ki van kapcsolva (inc/woocommerce.php);
+   itt a demó pénztárának (app/penztar, app/kosar) nyelvén rajzoljuk újra. */
+
+@layer components {
+  .mono-wc { font-size: 0.9375rem; }
+  .mono-wc a:not(.btn):not(.button) { @apply link-line; }
+
+  /* Gombok */
+  .mono-wc .button,
+  .mono-wc button[type="submit"],
+  .mono-wc input[type="submit"] {
+    @apply btn btn-outline;
+  }
+  .mono-wc .checkout-button,
+  .mono-wc #place_order,
+  .mono-wc .single_add_to_cart_button,
+  .mono-wc .woocommerce-button--next,
+  .mono-wc .button.alt {
+    @apply btn btn-primary;
+  }
+  .mono-wc #place_order { width: 100%; margin-top: 1.5rem; }
+  .mono-wc .button:disabled,
+  .mono-wc .button.disabled { opacity: 0.45; pointer-events: none; }
+
+  /* Értesítések */
+  .woocommerce-notices-wrapper:empty { display: none; }
+  .woocommerce-message,
+  .woocommerce-info,
+  .woocommerce-error,
+  .wc-block-components-notice-banner {
+    list-style: none;
+    margin: 0 0 1.5rem;
+    padding: 1rem 1.25rem;
+    background: var(--surface);
+    border-left: 1px solid var(--fg);
+    font-size: 0.9375rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+  }
+  .woocommerce-error { border-left-color: #a53a1b; }
+  [data-tone="night"] .woocommerce-error { border-left-color: #eb9a7a; }
+  .woocommerce-message .button,
+  .woocommerce-info .button { order: 2; min-height: 2.5rem; }
+
+  /* Űrlapmezők: aláhúzásos mező, mint a demó pénztárában */
+  .mono-wc .form-row { margin-bottom: 1.5rem; }
+  .mono-wc .form-row label { @apply label; color: var(--muted); display: block; }
+  .mono-wc .form-row label .required { color: var(--muted); text-decoration: none; }
+  .mono-wc .form-row label .optional { text-transform: none; letter-spacing: 0; }
+  .mono-wc input.input-text,
+  .mono-wc textarea.input-text,
+  .mono-wc select,
+  .mono-wc .select2-container .select2-selection--single,
+  .mono-wc .quantity input.qty,
+  .mono-wc td.actions .coupon input {
+    width: 100%;
+    min-height: 2.875rem;
+    padding: 0.625rem 0;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    background: transparent;
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 300;
+    transition: border-color 0.3s ease;
+  }
+  .mono-wc input.input-text:focus-visible,
+  .mono-wc textarea.input-text:focus-visible,
+  .mono-wc select:focus-visible { outline: none; border-color: var(--fg); box-shadow: 0 1px 0 0 var(--fg); }
+  .mono-wc .select2-container .select2-selection--single { height: auto; display: flex; align-items: center; }
+  .mono-wc .select2-container .select2-selection--single .select2-selection__rendered { padding: 0; color: var(--fg); line-height: 1.6; }
+  .mono-wc .select2-container .select2-selection--single .select2-selection__arrow { top: 50%; transform: translateY(-50%); }
+  .select2-dropdown { background: var(--bg); color: var(--fg); border-color: var(--line); border-radius: 0; }
+  .select2-results__option--highlighted[aria-selected],
+  .select2-container--default .select2-results__option--highlighted[aria-selected] { background: var(--fg); color: var(--bg); }
+  .mono-wc .woocommerce-invalid input.input-text,
+  .mono-wc .woocommerce-invalid select { border-color: #b3401f; }
+  .mono-wc .woocommerce-input-wrapper { display: block; }
+  .mono-wc input[type="checkbox"],
+  .mono-wc input[type="radio"] { accent-color: var(--fg); width: 1rem; height: 1rem; margin-right: 0.6rem; vertical-align: -0.15em; }
+  .mono-wc .woocommerce-form__label-for-checkbox { text-transform: none; letter-spacing: 0; font-size: 0.875rem; color: var(--fg); }
+
+  @media (width >= 48rem) {
+    .mono-wc .form-row-first,
+    .mono-wc .form-row-last { width: calc(50% - 0.75rem); float: left; }
+    .mono-wc .form-row-last { margin-left: 1.5rem; }
+    .mono-wc .form-row-wide { clear: both; }
+  }
+  .mono-wc .clear,
+  .mono-wc .col2-set::after,
+  .mono-wc .woocommerce-billing-fields__field-wrapper::after,
+  .mono-wc .woocommerce-shipping-fields__field-wrapper::after { content: ""; display: block; clear: both; }
+
+  /* Kosár táblázat */
+  .mono-wc table.shop_table { width: 100%; border-collapse: collapse; border-top: 1px solid var(--line); }
+  .mono-wc table.shop_table th { @apply label; color: var(--muted); font-weight: 400; text-align: left; padding: 1rem 0.75rem 1rem 0; border-bottom: 1px solid var(--line); }
+  .mono-wc table.shop_table td { padding: 1.25rem 0.75rem 1.25rem 0; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  .mono-wc table.shop_table td.product-thumbnail img { width: 4.5rem; height: 6rem; object-fit: cover; background: var(--surface); }
+  .mono-wc table.shop_table td.product-name a { text-decoration: none; font-weight: 400; }
+  .mono-wc table.shop_table .variation { margin-top: 0.25rem; font-size: 0.8125rem; color: var(--muted); }
+  .mono-wc table.shop_table .variation dt,
+  .mono-wc table.shop_table .variation dd { display: inline; margin: 0; }
+  .mono-wc table.shop_table .variation dd p { display: inline; }
+  .mono-wc a.remove { font-size: 1.25rem; line-height: 1; text-decoration: none !important; color: var(--muted); }
+  .mono-wc a.remove:hover { color: var(--fg); }
+  .mono-wc .quantity input.qty { width: 4rem; text-align: center; min-height: 2.5rem; }
+  .mono-wc td.actions { text-align: right; }
+  .mono-wc td.actions .coupon { float: left; display: flex; gap: 0.75rem; align-items: end; }
+  .mono-wc td.actions .coupon label { @apply sr-only; }
+  .mono-wc td.actions .coupon input { width: 11rem; }
+  .mono-wc tfoot th, .mono-wc tfoot td { font-weight: 400; }
+  .mono-wc .amount, .mono-wc .woocommerce-Price-amount { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  @media (width < 48rem) {
+    .mono-wc table.shop_table_responsive thead { display: none; }
+    .mono-wc table.shop_table_responsive tr { display: block; border-bottom: 1px solid var(--line); padding: 0.75rem 0; }
+    .mono-wc table.shop_table_responsive td { display: flex; justify-content: space-between; gap: 1rem; border: 0; padding: 0.4rem 0; text-align: right; }
+    .mono-wc table.shop_table_responsive td::before { content: attr(data-title); @apply label; color: var(--muted); text-align: left; }
+    .mono-wc table.shop_table_responsive td.product-remove::before,
+    .mono-wc table.shop_table_responsive td.actions::before,
+    .mono-wc table.shop_table_responsive td.product-thumbnail::before { content: none; }
+    .mono-wc td.actions .coupon { float: none; margin-bottom: 0.75rem; }
+  }
+
+  /* Kosár összesítő + pénztár összesítő */
+  .mono-wc .cart-collaterals { margin-top: 3rem; display: flex; justify-content: flex-end; }
+  .mono-wc .cart_totals { width: 100%; max-width: 27.5rem; }
+  .mono-wc .cart_totals h2,
+  .mono-wc #order_review_heading,
+  .mono-wc .woocommerce-billing-fields h3,
+  .mono-wc .woocommerce-shipping-fields h3,
+  .mono-wc .woocommerce-additional-fields h3,
+  .mono-wc .woocommerce-order-details__title,
+  .mono-wc .woocommerce-column__title { @apply label; color: var(--muted); margin-bottom: 1.25rem; }
+  .mono-wc .cart_totals table th,
+  .mono-wc .woocommerce-checkout-review-order-table tfoot th { text-transform: none; letter-spacing: 0; font-size: 0.9375rem; color: var(--muted); }
+  .mono-wc .order-total th,
+  .mono-wc .order-total td { font-size: 1.0625rem; color: var(--fg) !important; }
+  .mono-wc .wc-proceed-to-checkout { margin-top: 1.5rem; }
+  .mono-wc .wc-proceed-to-checkout .checkout-button { width: 100%; }
+
+  /* Szállítási módok listája (MPL, GLS, csomagpont) */
+  .mono-wc ul#shipping_method,
+  .mono-wc ul.woocommerce-shipping-methods { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; text-align: left; }
+  .mono-wc ul#shipping_method li { display: flex; align-items: baseline; gap: 0.25rem; }
+  .mono-wc .woocommerce-shipping-destination,
+  .mono-wc .woocommerce-shipping-calculator { font-size: 0.8125rem; color: var(--muted); margin-top: 0.5rem; }
+
+  /* Pénztár: két oszlop, jobb oldalon ragadó összesítő */
+  @media (width >= 64rem) {
+    .mono-wc form.checkout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 27.5rem); gap: 0 5rem; align-items: start; }
+    .mono-wc form.checkout > .woocommerce-NoticeGroup { grid-column: 1 / -1; }
+    .mono-wc form.checkout #customer_details { grid-column: 1; grid-row: span 2; }
+    .mono-wc form.checkout #order_review_heading,
+    .mono-wc form.checkout #order_review { grid-column: 2; }
+    .mono-wc form.checkout #order_review { position: sticky; top: 6rem; }
+  }
+  .mono-wc #customer_details .col-1,
+  .mono-wc #customer_details .col-2 { width: 100%; float: none; }
+  .mono-wc #customer_details .col-2 { margin-top: 2rem; }
+  .mono-wc #order_review { background: var(--surface); padding: 1.5rem; }
+  .mono-wc .woocommerce-checkout-review-order-table { border-top: 0 !important; }
+  .mono-wc .woocommerce-checkout-review-order-table td.product-name { font-size: 0.9375rem; }
+  .mono-wc .woocommerce-checkout-review-order-table .product-quantity { color: var(--muted); font-weight: 300; }
+
+  /* Fizetési módok (SimplePay) */
+  .mono-wc #payment { margin-top: 1.5rem; }
+  .mono-wc #payment ul.payment_methods { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .mono-wc #payment ul.payment_methods > li { padding: 1rem 0; border-bottom: 1px solid var(--line); }
+  .mono-wc #payment ul.payment_methods > li > label { font-weight: 400; }
+  .mono-wc #payment ul.payment_methods img { display: inline-block; max-height: 1.5rem; width: auto; margin-left: 0.5rem; vertical-align: middle; }
+  .mono-wc #payment .payment_box { margin-top: 0.75rem; font-size: 0.8125rem; color: var(--muted); }
+  .mono-wc .woocommerce-terms-and-conditions-wrapper { margin-top: 1.25rem; font-size: 0.8125rem; color: var(--muted); }
+  .mono-wc .woocommerce-privacy-policy-text { margin-bottom: 1rem; }
+
+  /* Kupon- és bejelentkezés-sáv a pénztár tetején */
+  .mono-wc .checkout_coupon,
+  .mono-wc form.login { background: var(--surface); padding: 1.25rem; margin-bottom: 2rem; }
+  .mono-wc .checkout_coupon .form-row { margin-bottom: 0.75rem; }
+
+  /* Rendelés visszaigazolás */
+  .mono-wc .woocommerce-thankyou-order-received { font-family: var(--font-serif); font-weight: 300; font-size: clamp(1.625rem, 1.2rem + 1.5vw, 2.5rem); line-height: 1.1; text-transform: lowercase; margin-bottom: 2rem; }
+  .mono-wc ul.woocommerce-order-overview { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); margin-bottom: 3rem; border-top: 1px solid var(--line); padding-top: 1.5rem; }
+  .mono-wc ul.woocommerce-order-overview li { @apply label; color: var(--muted); }
+  .mono-wc ul.woocommerce-order-overview li strong { display: block; margin-top: 0.4rem; font-size: 0.9375rem; letter-spacing: 0; text-transform: none; color: var(--fg); font-weight: 400; }
+  .mono-wc .woocommerce-customer-details address { font-style: normal; line-height: 1.8; }
+
+  /* Fiók */
+  @media (width >= 64rem) {
+    .mono-wc .woocommerce-MyAccount-navigation { float: left; width: 14rem; }
+    .mono-wc .woocommerce-MyAccount-content { margin-left: 18rem; }
+  }
+  .mono-wc .woocommerce-MyAccount-navigation ul { list-style: none; padding: 0; margin: 0 0 2rem; display: grid; gap: 0.25rem; }
+  .mono-wc .woocommerce-MyAccount-navigation a { @apply label; text-decoration: none !important; opacity: 0.6; display: block; padding: 0.4rem 0; }
+  .mono-wc .woocommerce-MyAccount-navigation .is-active a { opacity: 1; }
+
+  /* Üres kosár */
+  .mono-wc .cart-empty { margin-bottom: 1.5rem; }
+  .mono-wc .return-to-shop .button { @apply btn btn-primary; }
+
+  /* Feldolgozás közben a WooCommerce blockUI fedőrétege */
+  .blockUI.blockOverlay { background: var(--bg) !important; opacity: 0.6 !important; }
+}
