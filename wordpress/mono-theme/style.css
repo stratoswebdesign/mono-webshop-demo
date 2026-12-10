@@ -1,0 +1,13 @@
+/*
+Theme Name: mono
+Theme URI: https://bymono.hu
+Author: Stratos Webdesign
+Author URI: https://stratosweb.hu
+Description: A mono webshop egyedi WooCommerce-témája. A designt és a 3D termékutazást a mono-webshop-demo (Next.js) repóból emeli át; a stílusok az assets/css/app.css-ben, a szigetek az assets/islands alatt (forrás: wordpress/islands).
+Version: 1.0.0
+Requires at least: 6.6
+Requires PHP: 8.1
+WC requires at least: 9.0
+Text Domain: mono
+License: Proprietary
+*/

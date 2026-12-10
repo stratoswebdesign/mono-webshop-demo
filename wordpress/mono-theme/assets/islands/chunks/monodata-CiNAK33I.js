@@ -1,0 +1,1 @@
+function e(){return window.MONO??{assetBase:``,home:`/`,storeApi:`/wp-json/wc/store/v1/`,nonce:``,urls:{cart:`/kosar/`,checkout:`/penztar/`,shop:`/termekek/`},freeShippingThreshold:null,products:{}}}export{e as t};

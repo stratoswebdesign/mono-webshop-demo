@@ -14,9 +14,11 @@ B=/Applications/Blender.app/Contents/MacOS/Blender
 | `mono/geometry.py` | Az üveg alkatrészei valós méretben (mm): üvegtest falvastagsággal és vastag talppal, folyadék, üvegpipetta, bordázott kupak, garanciagyűrű, gumipipetta, papírcímke |
 | `mono/materials.py` | Anyagok: borostyánüveg (térfogati elnyeléssel), műanyag, gumi, papír dombornyomással; travertin, vakolat, dió, vászon |
 | `mono/bottle.py` | Az üveg összeállítása – renderhez (tömör, fizikailag helyes) vagy böngészőhöz (csak felületek) |
-| `mono/scenes.py` | A három jelenet közös kamerával: `reggel`, `este`, `paros` |
+| `mono/scenes.py` | A három jelenet közös kamerával: `reggel`, `este`, `paros`; a páros műtermében az együveges stúdiókép és a csomagoláskép |
+| `mono/box.py` | A papírdoboz: texturált karton, előlapján a címke rendje, körben a dombornyomott vonal |
+| `box_art.py` | A doboz textúrái a címkerajzból (`textures/box-*.png`): `python3 blender/box_art.py` |
 | `test_model.py` | Modellteszt több módban: agyag, normálok, drótháló, metszet, EEVEE, Cycles, közelik |
-| `render_scene.py` | Jelenetek renderelése: végleges kép, üveg nélküli háttér, panoráma, közelik |
+| `render_scene.py` | Jelenetek renderelése: végleges kép, üveg nélküli háttér, panoráma, közelik, kártyakép, stúdió- és csomagoláskép |
 | `export_glb.py` | A böngészős modell exportja: `public/models/mono-bottle.glb` |
 | `render_all.sh` | A weboldal összes renderje egymás után (kb. 20 perc Apple M4-en) |
 | `publish.mjs` | A kész rendereket WebP-re alakítva a `public` mappába teszi |
@@ -52,9 +54,21 @@ A kamera adatai a `mono/scenes.py` `CAMERA` szótárában és a weboldal
 `src/components/scene/scene-config.ts` fájljában egyeznek. Ha a kamera vagy az üveg helye változik,
 mindkettőt módosítani kell, és a jelenetet újra kell renderelni.
 
+## Képek a weboldal termékoldalaihoz
+
+`render_scene.py -- <jelenet> <felvétel>`, majd `node blender/publish.mjs` → `public/images/<jelenet>-<felvétel>.webp`:
+
+| Felvétel | Jelenet | Hol látszik |
+| --- | --- | --- |
+| `card` | reggel, este, paros | termékcsempe (főoldal, /termekek) – az üveg a kép közepe fölött, alul szövegsáv |
+| `studio` | reggel, este | termékgaléria – egy üveg a páros műtermében és fényében |
+| `napfeny` | reggel | galéria és a reggeli rutin nyitóképe |
+| `ejjeliszekreny` | este | galéria és az esti rutin nyitóképe |
+| `csomag` | paros | a páros oldal csomagolás-szekciója (széles, a termékek kicsik, balra lent szöveg) |
+
 ## Ami nem végleges
 
-- A címke és a dombornyomott vonal a referenciafotók alapján készült, nem a nyomdai grafikából.
-- A környezetek (kőpult, éjjeliszekrény) procedurális anyagokból épülnek, nem beszkennelt
+- A címke és a dombornyomott vonal a referenciafotók alapján készült, nem a nyomdai grafikából;
+  a doboz rajza a címkéből van átemelve, nem nyomdai dobozterv.
+- A környezetek (kőpult, éjjeliszekrény, ágy) procedurális anyagokból épülnek, nem beszkennelt
   felületekből.
-- A doboz nincs megmodellezve; a csomagolást a `public/images/paros-csomag.webp` fotó mutatja.
