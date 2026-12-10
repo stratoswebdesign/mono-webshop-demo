@@ -11,7 +11,7 @@
 
 defined('ABSPATH') || exit;
 
-/** A kiinduló árak (Artúr, 2026-12-10). A páros csomag ára még megerősítésre vár. */
+/** A kiinduló árak (Artúr, 2026-12-10). A páros csomag ára 22 990 Ft (megerősítve). */
 function mono_setup_prices(): array
 {
     return [
@@ -165,7 +165,7 @@ function mono_run_setup(): array
     mono_setup_images($bundle, $c['gallery']);
     $bundle_id = $bundle->save();
     update_post_meta($bundle_id, '_mono_key', 'bundle');
-    $log[] = 'mono páros csomag: ' . mono_price((float) $bundle->get_regular_price()) . ($existing ? '' : ' (új – az ár megerősítésre vár)');
+    $log[] = 'mono páros csomag: ' . mono_price((float) $bundle->get_regular_price()) . ($existing ? '' : ' (új)');
 
     /* 5. Oldalak */
     $pages = [
@@ -274,7 +274,7 @@ function mono_setup_images(WC_Product $product, array $gallery): void
 
 function mono_setup_legal_placeholder(string $what): string
 {
-    return "<!-- wp:paragraph --><p><strong>Véglegesítésre vár.</strong> {$what} szövege jogi ellenőrzés után kerül ide. Forgalmazó: Reverb Content Kft., 1012 Budapest, Vérmező út 8.</p><!-- /wp:paragraph -->";
+    return "<!-- wp:paragraph --><p><strong>Véglegesítésre vár.</strong> {$what} szövege jogi ellenőrzés után kerül ide. Forgalmazó: Reverb Content Kft., 1012 Budapest, Vérmező út 8. 2. em. 2. ajtó.</p><!-- /wp:paragraph -->";
 }
 
 function mono_setup_shipping_page(): string
@@ -288,7 +288,7 @@ function mono_setup_shipping_page(): string
 
 function mono_setup_impressum(): string
 {
-    return '<!-- wp:paragraph --><p><strong>Üzemeltető és forgalmazó:</strong> Reverb Content Kft.<br>Székhely: 1012 Budapest, Vérmező út 8.<br>Cégjegyzékszám: véglegesítésre vár<br>Adószám: véglegesítésre vár<br>E-mail: hello@bymono.hu</p><!-- /wp:paragraph -->'
+    return '<!-- wp:paragraph --><p><strong>Üzemeltető és forgalmazó:</strong> Reverb Content Kft.<br>Székhely: 1012 Budapest, Vérmező út 8. 2. em. 2. ajtó<br>Cégjegyzékszám: 01-09-470745 (Fővárosi Törvényszék Cégbírósága)<br>Adószám: 33132235-2-41<br>E-mail: hello@bymono.hu</p><!-- /wp:paragraph -->'
         . '<!-- wp:paragraph --><p><strong>Tárhelyszolgáltató:</strong> Kinsta Inc. (kinsta.com) – székhelycím: véglegesítésre vár; a szerver Németországban működik.</p><!-- /wp:paragraph -->'
         . '<!-- wp:paragraph --><p><strong>Webdesign és fejlesztés:</strong> Stratos Webdesign – stratosweb.hu</p><!-- /wp:paragraph -->';
 }
